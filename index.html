@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dashboard pemantauan latihan tahunan kakitangan PKD Kubang Pasu">
+<title>Dashboard Latihan | PKD Kubang Pasu</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--teal:#0b8f83;--bg:#f3f6fa;--ink:#1c2b3a;--muted:#68798b;--line:#e4eaf0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#10243a,#174d70);color:white;padding:28px max(22px,calc((100% - 1180px)/2));}
+.brand{display:flex;align-items:center;gap:14px}.mark{width:48px;height:48px;border:1px solid #ffffff66;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#ffffff12}
+h1{font-size:clamp(21px,3vw,30px);margin:0;font-weight:750}.sub{color:#d5e3ee;margin-top:4px}
+main{max-width:1180px;margin:26px auto;padding:0 20px 48px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}.toolbar p{margin:0;color:var(--muted)}
+select,button{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:white;color:var(--ink)}button{cursor:pointer;background:var(--blue);color:white;border-color:var(--blue);font-weight:650}button.secondary{background:white;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 14px #172b3d08}.klabel{font-size:13px;color:var(--muted)}.value{font-size:30px;font-weight:760;margin:7px 0 2px;letter-spacing:-1px}.hint{font-size:12px;color:var(--muted)}
+.section{margin-top:18px}.section h2{font-size:17px;margin:0 0 13px}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.progress{height:10px;border-radius:20px;background:#edf1f5;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--teal);border-radius:20px}.empty{padding:22px;border:1px dashed #cbd5df;border-radius:12px;color:var(--muted);text-align:center;background:#fbfcfe}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}td:last-child,th:last-child{text-align:right}
+.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#eef4f8;color:#52677a;font-size:12px}.note{margin-top:18px;padding:13px 15px;background:#fff8e8;border:1px solid #f3dfad;color:#795b1b;border-radius:12px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.value{font-size:25px}main{padding:0 13px 35px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="mark">✚</div><div><h1>Dashboard Pemantauan Latihan</h1><div class="sub">Pejabat Kesihatan Daerah Kubang Pasu</div></div></div></header>
+<main>
+<div class="toolbar"><p>Ringkasan pencapaian latihan tahunan kakitangan</p><div><label for="year">Tahun&nbsp;</label><select id="year"><option>2026</option><option>2027</option><option>2025</option></select></div></div>
+<div class="grid">
+<div class="card"><div class="klabel">Jumlah kakitangan</div><div class="value" id="staff">0</div><div class="hint">Belum diimport</div></div>
+<div class="card"><div class="klabel">Jumlah rekod latihan</div><div class="value" id="records">0</div><div class="hint">Rekod disahkan</div></div>
+<div class="card"><div class="klabel">Capai sasaran 7 hari</div><div class="value" id="achieved">0%</div><div class="hint">Daripada jumlah kakitangan</div></div>
+<div class="card"><div class="klabel">Purata hari latihan</div><div class="value" id="average">0.0</div><div class="hint">Hari bagi setiap kakitangan</div></div>
+</div>
+<div class="two section">
+<section class="card"><h2>Pencapaian sasaran latihan</h2><div style="display:flex;justify-content:space-between;margin:16px 0 8px"><span class="klabel">Sasaran tahunan setiap staf</span><b>7 hari</b></div><div class="progress"><span id="overallbar"></span></div><p class="hint" id="overalltext">Tiada data latihan dimasukkan.</p><div class="note">Paparan awal: belum mengandungi data sebenar. Tambah data kakitangan dan rekod latihan selepas pangkalan data serta kawalan akses disediakan.</div></section>
+<section class="card"><h2>Status mengikut pencapaian</h2><div class="empty">Data akan dipaparkan selepas rekod kakitangan dan latihan dimasukkan.</div></section>
+</div>
+<section class="card section"><h2>Ringkasan mengikut klinik / unit</h2><div class="empty">Belum ada data untuk dipaparkan.</div></section>
+<section class="card section"><h2>Rekod latihan terkini</h2><div style="overflow-x:auto"><table><thead><tr><th>Nama kakitangan</th><th>Klinik / unit</th><th>Tajuk latihan</th><th>Tempoh</th><th>Status</th></tr></thead><tbody><tr><td colspan="5" style="text-align:center;color:#68798b;padding:24px">Tiada rekod latihan. Jadual akan diisi apabila integrasi pangkalan data disediakan.</td></tr></tbody></table></div></section>
+<footer>PKD Kubang Pasu · Sistem pemantauan latihan · Versi awal paparan</footer>
+</main>
+</body></html>
